@@ -1,0 +1,370 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.18in,vmargin=1.12in,headheight=14pt]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,65,100}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A linking form obstruction to double slice genus two},
+  pdfauthor={Bo Peng},pdfsubject={Geometric topology}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ds}{g_{\mathrm{ds}}}
+\newcommand{\dst}{g_{\mathrm{ds}}^{\mathrm{top}}}
+\newcommand{\etop}{\varepsilon_{\mathrm{top}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Tor}{Tor}
+\raggedbottom
+
+\begin{document}
+\title{A linking form obstruction to double slice genus two}
+\author{Bo Peng}
+\address{INSTITUTE OF MATHEMATICAL SCIENCES, SHANGHAITECH UNIVERSITY}
+\date{}
+\subjclass[2020]{Primary 57K10, 57K45}
+
+\begin{abstract}
+We prove that twelve prime knots, including $9_{48}$, have double slice
+genus three in both the smooth and locally flat categories. Their double
+branched covers have embedding number three. For a separating rational
+homology $3$-sphere, we show
+that a unique isotropic subgroup of order $p$ forces one side to retain
+the full $p$-primary pairing when the ambient first homology vanishes.
+We give a quadratic nonresidue test on a complementary minor
+that rules out embeddings in such $4$-manifolds with even intersection
+form and second Betti number at most four.
+\end{abstract}
+\maketitle
+
+\section{The double slice genus}
+
+Karageorghis and Swenton~\cite[Table~1]{KS} give the bounds
+$2\leq\ds(9_{48})\leq 3$. The upper bound comes from three oriented
+saddle moves to an unlink. We show that the double cover of $S^3$
+branched along $9_{48}$ cannot embed locally flatly in
+$\#^2(S^2\times S^2)$. The same obstruction settles eleven further
+entries in their table.
+
+The \emph{double slice genus} $\ds(K)$ is the least genus of a smooth,
+closed, connected, oriented unknotted surface in $S^4$ meeting the
+equatorial $S^3$ transversely in $K$. An unknotted surface bounds an
+embedded $3$-dimensional handlebody. We write $\dst(K)$ for the locally
+flat version, with a locally flat handlebody and a product collar of
+the equatorial pair.
+
+For a closed connected oriented $3$-manifold $Y$, let
+$\varepsilon(Y)$ and $\etop(Y)$ be the least $n$ for which $Y$
+embeds smoothly and locally flatly, respectively, in
+$X_n=\#^n(S^2\times S^2)$, where $X_0=S^4$ \cite{AGL}.
+Write $\Sigma_2(K)$ for the double branched cover of $K$.
+
+\begin{theorem}\label{thm:knots}
+For each knot $K$ in Table~\ref{tab:knots}, with $Y=\Sigma_2(K)$,
+\[
+  \etop(Y)=\varepsilon(Y)=\dst(K)=\ds(K)=3 .
+\]
+\end{theorem}
+
+\subsection*{The two sides of the cover}
+For $Y=\Sigma_2(9_{48})$, the linking form on
+$H_1(Y)\cong\Z/3\oplus\Z/9$ has a unique isotropic subgroup of order
+three. If $Y$ embedded in $X_2$, this subgroup could be the image of
+relative torsion on at most one side. The other side would give an even
+rank-two presentation of the linking form. A determinant identity
+modulo three rules this out.
+
+Feller and Lewark~\cite[Proposition~1.12, Corollary~6.8 and Table~1]{FL}
+used a related square-class condition for odd binary presentations to
+compute the $\Z$-slice genus of these twelve knots. This is the least genus of
+a locally flat, connected, orientable bounding surface in $B^4$ with
+infinite cyclic complement group. In our setting the infinite
+cyclic group comes from the complement of the closed surface.
+
+Theorem~\ref{thm:test} applies to closed connected oriented
+$4$-manifolds with vanishing first homology and even intersection
+form. In particular, our genus bound applies to every closed
+connected oriented locally flat surface in $S^4$ with equatorial
+section $K$ and infinite cyclic complement group. The test uses
+a single prime even when $H_1(Y)$ has torsion at other primes.
+
+\newpage
+\section{A restriction on embeddings}
+
+Let $Y$ be a closed oriented rational homology $3$-sphere. Homology has integral
+coefficients. Let $A$ be a nonsingular symmetric integral $n\times n$ matrix,
+$n\geq2$, presenting the linking form up to sign, so
+\[
+ G=H_1(Y)\cong\coker A,\qquad
+ \lambda_Y([x],[y])=\pm x^t A^{-1} y \pmod{\Z}
+\]
+with a fixed sign. Write $D=\det A$, $d=|D|$ and $c=\gcd_{i,j}(\operatorname{adj} A)_{ij}$.
+For a pair of indices $I$, put $C_I=\det A_{I^c,I^c}$, with empty determinant one.
+
+\begin{theorem}\label{thm:test}
+Suppose $d$ is odd and nonsquare. Choose $\eta\in\{1,-1\}$ so that
+$\eta D\equiv-1\pmod 4$. Suppose that for some odd prime $p$ and some
+pair $I$,
+\[
+  p^3\mid d,\qquad v_p(c)=1,\qquad
+  \eta C_I\ \text{is a quadratic nonresidue modulo }p.
+\]
+If $Y$ embeds locally flatly in a closed connected oriented topological
+$4$-manifold $X$ with $H_1(X)=0$ and even intersection form, then
+$b_2(X)\geq 6$.
+\end{theorem}
+
+\begin{proof}
+Since $H_1(X)=0$, the bicollared hypersurface $Y$ separates $X$.
+Let $W_\pm$ be the closures of the two sides and $i_\pm\colon G\to H_1(W_\pm)$
+the inclusion maps. Since $H_2(Y)=0$, Mayer--Vietoris gives
+\[
+ 0\longrightarrow H_2(W_+)\oplus H_2(W_-)\longrightarrow H_2(X)
+ \longrightarrow G \xrightarrow{(i_+,-i_-)}
+ H_1(W_+)\oplus H_1(W_-)\longrightarrow 0 .
+\]
+The intersection forms $Q_\pm$ are even by restriction. Their ranks
+sum to $b_2(X)$ since $G$ is finite.
+
+Set $K_\pm=\ker i_\pm$ and $M_\pm=\partial(\Tor H_2(W_\pm,Y))$.
+Lee's subquotient lemma~\cite[Lemma~3.1]{Lee} gives
+\[
+ M_\pm\subseteq K_\pm=M_\pm^\perp,\qquad
+ K_\pm/M_\pm\cong\coker Q_\pm,\qquad d=|M_\pm|^2|\det Q_\pm|.
+\]
+On each quotient the induced pairing is given by $Q_\pm^{-1}$ modulo $\Z$, up to sign.
+Thus each $Q_\pm$ has odd determinant and is nonsingular alternating
+modulo two, so its rank is even. Rank zero would make $d$ a square.
+If $b_2(X)<6$, both ranks must therefore be two.
+
+Surjectivity on the right gives $K_++K_-=G$. Indeed, given $x\in G$,
+lift $(i_+(x),0)$ to $y\in G$. Then $y\in K_-$ and $x-y\in K_+$.
+Nonsingularity of $\lambda_Y$ now gives
+\begin{equation}\label{eq:disjoint}
+ M_+\cap M_-=(K_++K_-)^\perp=0 .
+\end{equation}
+
+The Smith factors of $A$ have product $d$, and the first
+$n-1$ have product $c$. Thus the $p$-primary part of $G$ is
+$\Z/p\oplus\Z/p^k$ with $k=v_p(d)-1\geq 2$. The restriction of
+$\lambda_Y$ to $G[p]=\ker(p\colon G\to G)$ takes values in
+$\tfrac1p\Z/\Z\cong\mathbb F_p$. Its radical is the line
+$G[p]\cap pG$, since $G[p]^\perp=pG$ by nonsingularity. The quotient
+by the radical is nonsingular and one-dimensional, hence anisotropic. Thus this
+line is the unique isotropic subgroup of order $p$.
+
+By~\eqref{eq:disjoint} one $M=M_\pm$ has order $h$ prime to $p$.
+Indeed, if both orders were divisible by $p$, both subgroups
+would contain the same isotropic line. The form $Q$ on the chosen side
+has even diagonal and odd determinant,
+so $\det Q\equiv-1\pmod 4$. As $h$ is odd, $h^2\det Q=\eta D$.
+
+Let $B=(A^{-1})_{I,I}$. The classes $h[e_i]$ for $i\in I$ lie in
+$M^\perp$ because $hM=0$. Lift their images in
+$M^\perp/M\cong\coker Q$ to the two columns of an integral matrix $P$.
+Equality of the pairings up to sign gives
+\[
+ P^t Q^{-1}P=s h^2 B+N
+\]
+for $s=\pm1$ and an integral symmetric matrix $N$.
+Jacobi's complementary minor identity gives $D\det B=C_I$.
+Since $DB$ is a submatrix of $\operatorname{adj} A$,
+multiplying by $D$ makes all terms involving $N$ in the determinant
+divisible by $p$. Hence
+\[
+ (h\det P)^2=\eta D\det(s h^2 B+N)
+       \equiv \eta h^4 C_I \pmod p .
+\]
+The right side is a nonsquare, a contradiction.
+\end{proof}
+
+\section{The twelve knots}
+
+For a Seifert matrix $V$ of $K$, the matrix $A=V+V^t$ presents the
+linking form of $\Sigma_2(K)$ up to sign~\cite[Section~2.3]{Lee}. For example,
+the KnotInfo matrix for $9_{48}$ gives
+\[
+ A=\begin{pmatrix}
+  2&0&1&-1\\
+  0&2&0&-1\\
+  1&0&2&1\\
+  -1&-1&1&-2
+ \end{pmatrix},\qquad
+ D=-27,\qquad C_{\{1,2\}}=
+ \begin{vmatrix}2&1\\1&-2\end{vmatrix}=-5 .
+\]
+Modulo three, $A$ has rank two, and its $(1,2)$ cofactor is $3$.
+Hence $c=3$. Since $\eta=-1$, the test reduces to
+$5\equiv 2\pmod 3$.
+
+\begin{table}[ht]
+\caption{Minors of $V+V^t$ from KnotInfo~\cite{KI}. In every row $c=3$,
+$27\mid D$, and $\eta C_{\{1,j\}}\equiv 2\pmod 3$.
+Indices start at one.}\label{tab:knots}
+\centering
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{.78\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+$K$ & $D$ & $j$ & $C_{\{1,j\}}$ & $\eta C_{\{1,j\}}$ \\
+\midrule
+$9_{48}$ & $-27$ & 2 & $-5$ & $5$ \\
+$11a_{173}$ & $135$ & 2 & $41$ & $41$ \\
+$11a_{352}$ & $135$ & 2 & $-28$ & $-28$ \\
+$12a_{265}$ & $297$ & 3 & $55$ & $-55$ \\
+$12a_{396}$ & $189$ & 5 & $43$ & $-43$ \\
+$12a_{503}$ & $-135$ & 4 & $-17$ & $17$ \\
+$12a_{769}$ & $-189$ & 2 & $29$ & $29$ \\
+$12a_{873}$ & $-189$ & 4 & $44$ & $44$ \\
+$12a_{895}$ & $-243$ & 2 & $-77$ & $77$ \\
+$12a_{905}$ & $-189$ & 2 & $53$ & $53$ \\
+$12n_{495}$ & $-27$ & 5 & $7$ & $-7$ \\
+$12n_{869}$ & $135$ & 2 & $-55$ & $-55$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:knots}]
+Each $|D|$ in Table~\ref{tab:knots} is nonsquare. Theorem~\ref{thm:test}
+with $p=3$ gives $\etop(Y)\geq 3$ since $X_n$ has even form and
+$b_2(X_n)=2n$.
+
+Let $F\subset S^4$ be a closed connected oriented locally flat surface
+of genus $g$ with equatorial section $K$ and
+$\pi_1(S^4\setminus F)\cong\Z$. This includes unknotted surfaces
+\cite[p.~2]{KK}. The double cover $X$ of $S^4$ branched along $F$
+contains $Y$ as a locally flat hypersurface by the product collar.
+A meridian generates the complement group by Alexander duality.
+Its square generates the group of the unbranched cover and bounds
+a normal disk in $X$. The inclusion of the normal circle bundle
+into the disk bundle is surjective on $\pi_1$, so van Kampen gives $\pi_1(X)=1$.
+
+Remove a small standard ball pair at a point of $F$. Its branched cover
+is a ball, so the remaining cover has the intersection form of $X$.
+The punctured surface is orientable with first Betti number $2g$.
+By~\cite[Lemma~3.3(c)]{Lee} the form is even and $b_2(X)=2g$.
+Theorem~\ref{thm:test} gives $2g\geq6$, hence $\dst(K)\geq3$.
+
+Write $b(K)$ for the least number of oriented saddle moves from $K$
+to an unlink. Karageorghis and Swenton~\cite[Section~2 and Table~1]{KS}
+give three such moves for each knot (entries marked $\eta$).
+By Chen~\cite[Theorem~2.8]{Chen} and McDonald~\cite[Theorem~3.2]{McD},
+\[
+ \etop(Y)\leq \varepsilon(Y)\leq \ds(K)\leq b(K)\leq3.
+\]
+Together with $\dst(K)\leq\ds(K)$ this proves the result.
+\end{proof}
+
+\subsection*{Consequences}
+The proof gives $b(K)=3$. For the covering involution
+$\tau$, the equivariant embedding number of Baraglia and Hekmati
+satisfies $\varepsilon(Y)\leq\varepsilon(Y,\tau)\leq\ds(K)$
+\cite[Proposition~7.18]{BH}, so it too is three.
+Each knot has smooth four-genus one. Indeed, $2g_4(K)\leq\ds(K)$
+by cutting at the equator, and a slice disk would force $d$ to be a
+square by~\cite[Lemmas~3.1 and 3.3]{Lee}. Thus the half ribbon genus
+of Boden et al.~\cite[Theorem~1]{Boden} satisfies
+$g_{\mathrm{hr}}(K)=2g_4(K)=2<\dst(K)$.
+
+\subsection*{Lean 4 formalization}
+The source package includes a Lean 4 sidecar built with Lean 4.37.1 and a locked Mathlib revision.  Its kernel-checked
+certificate records the determinant $-27$ of the displayed matrix for
+$9_{48}$, the complementary minor $-5$, and the nonresidue computation
+$5\equiv2\pmod3$.  The exported theorem
+\texttt{rank\_two\_arithmetic\_obstruction} has the signature
+\[
+  \forall b_2,\quad (b_2<6\Longrightarrow\exists x\in\mathbb Z/3,
+  \ x^2=2)\Longrightarrow 6\leq b_2.
+\]
+It closes the final arithmetic contradiction once the Mayer--Vietoris and
+linking-form reduction in the proof supplies the square congruence.  The
+sidecar also stores the twelve numerical certificate rows and is checked by
+\texttt{lake build}, \texttt{leanchecker}, and an axiom audit.
+
+\subsection*{Choice of minor}
+Under the first two divisibility conditions of Theorem~\ref{thm:test},
+$\bar A=A\bmod p$ has corank two. The images of the coordinate vectors
+span $\mathbb F_p^n/\ker\bar A$, so some $n-2$ of them form a basis.
+The nonzero $C_I\bmod p$ are precisely the Gram determinants of the
+induced form in such bases. They differ by squares, so the first such
+minor suffices.
+
+\subsection*{The role of the exponent}
+The knot $10_{74}$ also has $\Z$-slice genus two~\cite[Table~1]{FL},
+yet $\ds(10_{74})=2$ \cite[Table~1]{Boden}.
+Here $d=63$ and $G[3]\cong(\Z/3)^2$. In the KnotInfo presentation,
+$7[e_3]$ and $7[e_4]$ have order three, zero self-pairing and mutual
+pairing $\pm1/3$. They span distinct isotropic lines, so
+\eqref{eq:disjoint} allows both sides to have $3$-torsion in $M_\pm$.
+
+\subsection*{Data and verification}
+The December 16, 2026 release of \texttt{database-knotinfo}~\cite{KI}
+lists intervals for 55 prime knots through twelve crossings.
+Theorem~\ref{thm:test} applied to their symmetrized Seifert matrices
+selects exactly the twelve rows of Table~\ref{tab:knots}, all listed
+as $[2,3]$. The ancillary files reproduce the table, the comparison
+with $10_{74}$ and the scan. They also give explicit three-saddle
+sequences for $9_{48}$ and $12n_{495}$.
+
+\subsection*{Use of AI tools}
+OpenAI's ChatGPT assisted with proof development, computation and
+drafting. An argument for $9_{48}$ generated by Google Gemini informed
+the use of orthogonal complements and the locally flat argument.
+
+\begin{thebibliography}{McD}
+\raggedright
+\bibitem[AGL]{AGL}
+P.~Aceto, M.~Golla and K.~Larson,
+\emph{Embedding $3$-manifolds in spin $4$-manifolds},
+\href{https://doi.org/10.1112/topo.12010}{J. Topol. \textbf{10} (2017), 301--323}.
+
+\bibitem[BH]{BH}
+D.~Baraglia and P.~Hekmati, \emph{Equivariant Seiberg--Witten--Floer cohomology},
+\href{https://doi.org/10.2140/agt.2024.24.493}{Algebr. Geom. Topol. \textbf{24} (2024), 493--554}.
+
+\bibitem[Bod]{Boden}
+H.~U.~Boden, C.~Elmacioglu, A.~Guha, H.~Karimi, W.~Rushworth,
+Y.-c.~Tang and Bryan Wang Peng Jun,
+\emph{On knots that divide ribbon knotted surfaces},
+\href{https://doi.org/10.1017/S030500412400029X}{Math. Proc. Cambridge Philos. Soc.
+\textbf{177} (2024), 439--453}. \arx{2209.15577v5}.
+
+\bibitem[Che]{Chen}
+W.~Chen, \emph{A lower bound for the double slice genus},
+\href{https://doi.org/10.1090/tran/8191}{Trans. Amer. Math. Soc. \textbf{374}
+(2021), 2541--2558}. \arx{1801.04030v3}.
+
+\bibitem[FL]{FL}
+P.~Feller and L.~Lewark,
+\emph{Balanced algebraic unknotting, linking forms, and surfaces in three- and four-space},
+\href{https://doi.org/10.4310/jdg/1717356158}{J. Differential Geom. \textbf{127}
+(2024), 213--275}. \arx{1905.08305v4}.
+
+\bibitem[KS]{KS}
+L.~P.~Karageorghis and F.~Swenton,
+\emph{Determining the doubly slice genera of prime knots with up to 12 crossings},
+\href{https://doi.org/10.1142/S0218216521500577}{J. Knot Theory Ramifications \textbf{30}
+(2021), 2150057}. \arx{2104.10756v2}.
+
+\bibitem[KK]{KK}
+S.-G.~Kim and T.~Kim,
+\emph{Doubly slicing knots and embedding $3$-manifolds in $4$-manifolds},
+\arx{2602.04334v1} (2026).
+
+\bibitem[Lee]{Lee}
+S.-J.~Lee, \emph{Linking-form splittings and four-dimensional genera of knots},
+\arx{2610.40183v2} (2026).
+
+\bibitem[KI]{KI}
+C.~Livingston and A.~H.~Moore,
+\href{https://knotinfo.org/}{\emph{KnotInfo: Table of Knot Invariants}}.
+Data distributed by S.~Oehms,
+\href{https://pypi.org/project/database-knotinfo/2026.12.16/}{\texttt{database-knotinfo}
+2026.12.16}.
+
+\bibitem[McD]{McD}
+C.~McDonald, \emph{Band number and the double slice genus},
+\href{https://nyjm.albany.edu/j/2019/25-42.html}{New York J. Math. \textbf{25}
+(2019), 964--974}.
+\end{thebibliography}
+\end{document}
