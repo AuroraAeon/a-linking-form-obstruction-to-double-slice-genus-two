@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 title: "A linking form obstruction to double slice genus two"
-type: article-message
+type: article
 authors:
   - name: "Bo Peng"
 message: "If you use this repository, cite the accompanying paper."
+
